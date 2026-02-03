@@ -1,0 +1,102 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li class="active"><a [routerLink]="['/patient/outpatient']" [queryParams]="queryParams">Outpatient</a></li>
+		<li><a [routerLink]="['/patient/inpatient']" [queryParams]="queryParams">Inpatient</a></li>
+  </ul>
+  <div class="tab-content clearfix" #op_tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <img src="assets/img/loading.gif" *ngIf="spinnerOutpatientPopup">
+        <div class="row" [hidden]="expand === true && exi !== 0 && exi !== 1">
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 0, 'col-lg-6': expand === false}" [hidden]="expand === true && exi !== 0">
+            <div class="panel panel-primary" #op_clinic_queue_kpi_panel>
+              <div class="panel-heading clearfix">
+                Outpatients Currently in Queue
+                <popover-info popover="Displays current number of patients who are in queue (waiting to be seen by the doctor) for each clinic."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(0)" (click)="onExpand(0)">
+              </div>
+              <div class="panel-body" #op_clinic_queue_kpi_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerOPCLINICQUEUEKPI">
+                <div #container_op_clinic_queue_kpi></div>
+              </div>
+            </div>
+          </div>
+
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 1, 'col-lg-6': expand === false}" [hidden]="expand === true && exi !== 1">
+            <div class="panel panel-primary" #op_consultation_kpi_panel>
+              <div class="panel-heading clearfix">
+                Outpatient Consulted
+                <popover-info popover="Displays number of patients who have been picked up by doctor from the Consultation queue list (either seen or in-progress)."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(1)" (click)="onExpand(1)">
+              </div>
+              <div class="panel-body" #op_consultation_kpi_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerOPCONSULTATIONKPI">
+                <div #container_op_consultation_kpi></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" [hidden]="expand === true && exi !== 2 && exi !== 3">
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 2, 'col-lg-6': expand === false}" [hidden]="expand === true && exi !== 2">
+            <div class="panel panel-primary" #op_attendances_panel>
+              <div class="panel-heading clearfix">
+                Outpatient Visits by Hour
+                <popover-info popover="Displays number of patients registered by the hour."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(2)" (click)="onExpand(2)">
+              </div>
+              <div class="panel-body" #op_attendances_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerOPATTENDANCES">
+                <div #container_op_attendances></div>
+              </div>
+            </div>
+          </div>
+
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 3, 'col-lg-6': expand === false}" [hidden]="expand === true && exi !== 3">
+            <div class="panel panel-primary" #op_demographics_panel>
+              <div class="panel-heading clearfix">
+                Outpatient Statistics
+                <popover-info popover="Displays registered patient demographics, with options to filter by Nationality, Payment Class or Payment Type."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(3)" (click)="onExpand(3)">
+                <div class="dropdown pull-right" dropdown>
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ text }}&nbsp;
+                    <span class="caret"></span>
+                  </button>
+                  
+                  <ul class="dropdown-menu" id="ulOPDemo" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onDemographics('Nationality', 'Nationality')">Nationality&nbsp;</a></li>
+                    <li><a href="#" (click)="onDemographics('PaymentClass', 'Payment Class')">Payment Class&nbsp;</a></li>
+                    <li><a href="#" (click)="onDemographics('PatientType', 'Patient Type')">Patient Type&nbsp;</a></li>
+                  </ul>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+              <div class="panel-body" #op_demographics_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerOPDEMOGRAPHICS">
+                <div #container_op_demographics></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div bsModal #modal0="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog" style="width: 85%">
+            <div class="modal-content">
+              <div class="modal-body">
+                <div class="panel panel-default">
+                  <div class="panel-body">
+                    <div #container_popup></div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="modal0.hide()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

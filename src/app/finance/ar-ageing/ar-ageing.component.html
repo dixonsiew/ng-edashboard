@@ -1,0 +1,53 @@
+<div class="container" id="exTab3">	
+  <ul  class="nav nav-pills">
+    <li class="active"><a [routerLink]="['/finance/ar-ageing']" [queryParams]="queryParams">Finance</a></li>
+  </ul>
+  <div class="tab-content clearfix" #tab_content_fullscreen>
+		<div class="tab-pane active">
+      <div id="page-wrapper">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="panel panel-primary" #arageing_panel>
+              <div class="panel-heading clearfix">
+                AR Ageing {{ customerTypeLabel }}
+                <popover-info [popover]="infoText"></popover-info>
+                <div class="dropdown pull-right" dropdown>
+                  &nbsp;&nbsp;Customer Type:&nbsp;
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ customerTypeText }}
+									  <span class="caret" style="text-align: right"></span>
+                  </button>
+
+                  <ul class="dropdown-menu dd-0" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onCustomerType('O', 'Overall')">Overall&nbsp;</a></li>
+                    <li><a href="#" (click)="onCustomerType('P', 'Patient')">Patient&nbsp;</a></li>
+                    <li><a href="#" (click)="onCustomerType('I', '3rd Party Payer')">3rd Party Payer&nbsp;</a></li>
+                    <li><a href="#" (click)="onCustomerType('T', 'Top # 3rd Party Payer')">Top # 3rd Party Payer&nbsp;</a></li>
+                  </ul>
+                </div>
+
+                <div class="dropdown pull-right" dropdown *ngIf="showTopAR">
+                  Top Number of AR Outstanding:&nbsp;
+                  <button class="btn btn-info btn-dropdown btn-dd-1" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ topAR }}&nbsp;<span class="caret"></span>
+                  </button>
+
+                  <ul class="dropdown-menu dd-1" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onTopAR('5')">5&nbsp;</a></li>
+                    <li><a href="#" (click)="onTopAR('10')">10&nbsp;</a></li>
+                    <li><a href="#" (click)="onTopAR('15')">15&nbsp;</a></li>
+                    <li><a href="#" (click)="onTopAR('20')">20&nbsp;</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel-body" #arageing_panelbody>
+								<img src="assets/img/loading.gif" *ngIf="spinnerARAGEING">
+							  <div #container_arageing></div>
+						  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

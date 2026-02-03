@@ -1,0 +1,58 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li class="active"><a [routerLink]="['/appointment/statistics']" [queryParams]="queryParams">Appointment</a></li>
+  </ul>
+  <div class="tab-content clearfix" #tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="panel panel-primary" #main_panel>
+              <div class="panel-heading clearfix">
+                Appointment (Up to past 12 months) 
+                <popover-info popover="Displays total appointments by months (up to past 12 months)."></popover-info>
+              </div>
+              <div class="panel-body" #main_panelbody>
+								<img src="assets/img/loading.gif" *ngIf="spinnerMAIN">
+							  <div #container_main></div>
+						  </div>
+            </div>
+          </div>
+        </div>
+
+        <div bsModal #modal0="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog chart-dialog">
+            <div class="modal-content chart-content">
+              <div class="modal-body">
+                <div class="panel panel-primary">
+                  <div class="panel-heading clearfix">
+                    <div class="form-group">
+                      Appointment by&nbsp;&nbsp;
+                      <label class="radio-inline">
+                        <input type="radio" name="optionsRadiosInline" value="DoctorPopup" [(ngModel)]="sType" (click)="setType('DoctorPopup')">
+                        Doctor
+                      </label>
+                      <label class="radio-inline">
+                        <input type="radio" name="optionsRadiosInline" value="SpecialtyPopup" [(ngModel)]="sType" (click)="setType('SpecialtyPopup')">
+                        Specialty
+                      </label>
+                      &nbsp;&nbsp;(Top 5)&nbsp;&nbsp;
+                      <popover-info [popover]="infoTextPopup" placement="bottom"></popover-info>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <img src="assets/img/loading.gif" *ngIf="spinnerPOPUP">
+                    <div #container_popup></div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="onCloseModal()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

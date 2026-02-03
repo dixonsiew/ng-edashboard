@@ -1,0 +1,37 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li><a [routerLink]="['/mortality/total-death']" [queryParams]="queryParams">Total Death</a></li>
+    <li class="active"><a [routerLink]="['/mortality/total-death-case']" [queryParams]="queryParams">Cause of Death</a></li>
+  </ul>
+  <div class="tab-content clearfix" #tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="panel panel-primary" #main_panel>
+              <div class="panel-heading clearfix">
+                Cause of Death (Up to Top 10)
+                <popover-info popover="Displays top 10 primary cause of death (reason)"></popover-info>
+                <div class="dropdown pull-right" dropdown>
+                  Year:&nbsp;
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ year }}
+                    <span class="caret" style="text-align: right"></span>
+                  </button>
+                  
+                  <ul class="dropdown-menu" id="ulyear" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li *ngFor="let o of lsyear"><a href="#" (click)="onSelectYear(o)">{{ o }}&nbsp;</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel-body" #main_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerMAIN">
+                <div #container_main></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

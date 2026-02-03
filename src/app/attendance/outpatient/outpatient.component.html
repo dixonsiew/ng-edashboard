@@ -1,0 +1,72 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li class="active"><a [routerLink]="['/attendance/outpatient']" [queryParams]="queryParams">Outpatient Attendance</a></li>
+  </ul>
+  <div class="tab-content clearfix" #tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="panel panel-primary" #main_panel>
+              <div class="panel-heading clearfix">
+                Total Outpatient Attendance {{ durationTypeLabel }}
+                <popover-info [popover]="infoText"></popover-info>
+                <div class="dropdown pull-right" dropdown>
+                  &nbsp;&nbsp;Duration:&nbsp;
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ durationTypeText }}
+									  <span class="caret" style="text-align: right"></span>
+                  </button>
+
+                  <ul class="dropdown-menu dd-0" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onDurationType('7D', '7 Days')">7 Days&nbsp;</a></li>
+                    <li><a href="#" (click)="onDurationType('30D', '30 Days')">30 Days&nbsp;</a></li>
+                    <li><a href="#" (click)="onDurationType('6M', '6 Months')">6 Months&nbsp;</a></li>
+                    <li><a href="#" (click)="onDurationType('12M', '12 Month')">12 Months&nbsp;</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel-body" #main_panelbody>
+								<img src="assets/img/loading.gif" *ngIf="spinnerMAIN">
+							  <div #container_main></div>
+						  </div>
+            </div>
+          </div>
+        </div>
+
+        <div bsModal #modal0="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog chart-dialog">
+            <div class="modal-content chart-content">
+              <div class="modal-body">
+                <div class="panel panel-primary">
+                  <div class="panel-heading clearfix">
+                    <div class="form-group">
+                      Attendance by&nbsp;&nbsp;
+                      <label class="radio-inline">
+                        <input type="radio" name="optionsRadiosInline" value="DoctorPopup" [(ngModel)]="sType" (click)="setType('DoctorPopup')">
+                        Doctor
+                      </label>
+                      <label class="radio-inline">
+                        <input type="radio" name="optionsRadiosInline" value="ClinicPopup" [(ngModel)]="sType" (click)="setType('ClinicPopup')">
+                        Clinic
+                      </label>
+                      &nbsp;&nbsp;(Top 10)&nbsp;&nbsp;
+                      <popover-info [popover]="infoTextPopup" placement="bottom"></popover-info>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <img src="assets/img/loading.gif" *ngIf="spinnerPOPUP">
+                    <div #container_popup></div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="onCloseModal()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

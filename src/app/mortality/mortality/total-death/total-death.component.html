@@ -1,0 +1,107 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li class="active"><a [routerLink]="['/mortality/total-death']" [queryParams]="queryParams">Total Deaths</a></li>
+    <li><a [routerLink]="['/mortality/total-death-case']" [queryParams]="queryParams">Cause of Death</a></li>
+  </ul>
+  <div class="tab-content clearfix" #tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="panel panel-primary" #main_panel>
+              <div class="panel-heading clearfix">
+                Total Deaths by Age and Gender
+                <popover-info popover="Displays total deaths by age group and gender"></popover-info>
+                <div class="dropdown pull-right" dropdown>
+                  Year:&nbsp;
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    {{ year }}
+                    <span class="caret" style="text-align: right"></span>
+                  </button>
+                  
+                  <ul class="dropdown-menu" id="ulyear" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li *ngFor="let o of lsyear"><a href="#" (click)="onSelectYear(o)">{{ o }}&nbsp;</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel-body" #main_panelbody>
+                <div class="row padd-horizontal">
+                  <!--<div class="col-lg-4">
+                    <div class="panel panel-default">
+                      <div class="panel-heading clearfix" style="color: #001D52;">
+                        Total Death
+                      </div>
+                      <div class="panel-body">
+                        <span class="total-patient"><i class="fa fa-heartbeat"></i>{{ total_death }}</span>
+                        <span class="lbl">Patient</span>
+                      </div>
+                    </div>
+                  </div>-->
+                  <div class="col-lg-12">
+                    <div class="panel panel-default">
+                      <div class="panel-heading clearfix panel-hd">
+                        Total Deaths: {{ totalDeath }} Patient{{ totalDeath > 1 ? 's' : '' }}
+                      </div>
+                      <div class="panel-body">
+                        <div class="grid-container gmale" (click)="onSelectGender('M')">
+                          <span class="total-male"><i class="fa fa-mars"></i></span>
+                          <span class="lbl">Male:</span>
+                          <span class="lblNo" style="color: #001D52;">{{ totalMale }}</span>
+                        </div>
+                        <div class="grid-container gfemale" (click)="onSelectGender('F')">
+                          <span class="total-female"><i class="fa fa-venus"></i></span>
+                          <span class="lbl">Female:</span>
+                          <span class="lblNo" style="color: #189eff;">{{ totalFemale }}</span>
+                        </div>
+                        <div class="grid-container gunknown" (click)="onSelectGender('U')">
+                          <span class="total-unspecified"><i class="fa fa-question"></i></span>
+                          <span class="lbl">Unspecified:</span>
+                          <span class="lblNo" style="color: #fe8900;">{{ totalUnknown }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row padd-horizontal">
+                  <div class="col-lg-12">
+                    <div class="panel panel-default">
+                      <div class="panel-body">
+                        <img src="assets/img/loading.gif" *ngIf="spinnerMAIN">
+                        <div #container_main></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div bsModal #modal0="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog chart-dialog">
+            <div class="modal-content chart-content">
+              <div class="modal-body">
+                <div class="panel panel-primary">
+                  <div class="panel-heading clearfix">
+                    <div class="form-group">
+                      {{ popupTitle }} ({{ lblGender }})
+                      <popover-info popover="Display total deaths by gender ({{ lblGender }})"></popover-info>
+                    </div>
+                  </div>
+                  <div class="panel-body">
+                    <img src="assets/img/loading.gif" *ngIf="spinnerPOPUP">
+                    <div #container_popup></div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="onCloseModal()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

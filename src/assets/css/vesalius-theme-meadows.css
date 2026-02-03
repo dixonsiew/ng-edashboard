@@ -1,0 +1,73 @@
+.panel-primary > .panel-heading {
+  color: #ffffff;
+  background-color: #538c48;
+  border-color: #dddddd;
+}
+
+.nav-pills > li.active > a,
+.nav-pills > li.active > a:focus {
+  color: #fecb66;
+  background-color: #1d5712;
+}
+
+.nav-pills > li.active > a:hover {
+  color: #fecb66;
+  background-color: #1d5712;
+  text-decoration: underline;
+}
+
+.nav > li > a:focus,
+.nav > li > a:hover {
+  color: #ffffff;
+  background-color: #538c48;
+}
+
+a {
+  color: #ffffff;
+  background-color: #538c48;
+}
+
+#exTab3 .tab-content {
+  /* active */
+  background-color: #1d5712;
+}
+
+.btn-info {
+  color: #ffffff;
+  background-color: #1d5712;
+  border-color: #1d5712;
+
+  background-image: -webkit-linear-gradient(#1d5712, #34682a 60%, #4a7941);
+  background-image: linear-gradient(#1d5712, #34682a 60%, #4a7941);
+  background-repeat: no-repeat;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff04519b', endColorstr='#ff02325f', GradientType=0);
+  filter: none;
+}
+
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active,
+.btn-info.active,
+.open .dropdown-toggle.btn-info {
+  color: #ffffff;
+  background-color: #1d5712;
+  border-color: #1d5712;
+}
+
+.dropdown-menu > li > a {
+  font-family: Verdana, Arial, Times New Roman;
+  font-size: 10pt;
+  font-weight: normal;
+  font-style: normal;
+  font-variant: normal;
+  background-color: #ffffff;
+
+  padding-right-value: 5px;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #538c48;
+}

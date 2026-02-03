@@ -1,0 +1,193 @@
+<div class="container" id="exTab3">
+  <ul class="nav nav-pills">
+    <li><a [routerLink]="['/patient/outpatient']" [queryParams]="queryParams">Outpatient</a></li>
+		<li class="active"><a [routerLink]="['/patient/inpatient']" [queryParams]="queryParams">Inpatient</a></li>
+  </ul>
+  <div class="tab-content clearfix" #ip_tab_content_fullscreen>
+    <div class="tab-pane active">
+      <div id="page-wrapper">
+        <img src="assets/img/loading.gif" *ngIf="spinnerInpatientPopup">
+        <div class="row" [hidden]="expand === true && exi !== 0 && exi !== 1 && exi !== 2">
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 0, 'col-lg-4': expand === false}" [hidden]="expand === true && exi !== 0">
+            <div class="panel panel-primary" #bed_status_panel>
+              <div class="panel-heading clearfix">
+                Bed Status
+                <popover-info popover="Displays current bed status."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(0)" (click)="onExpand(0)">
+                <div class="dropdown pull-right" dropdown>
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    <i class="fa fa-bar-chart"></i>&nbsp;
+                    <span class="caret"></span>
+                  </button>
+
+                  <ul class="dropdown-menu" id="ulBedStatus" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onChartType0('2D Pie')">2D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType0('3D Pie')">3D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType0('')">Default&nbsp;</a></li>
+                  </ul>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+              <div class="panel-body" #bed_status_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerBEDSTATUS">
+                <div #container_bed_status></div>
+              </div>
+            </div>
+          </div>
+
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 1, 'col-lg-4': expand === false}" [hidden]="expand === true && exi !== 1">
+            <div class="panel panel-primary" #ip_by_specialty_panel>
+              <div class="panel-heading clearfix">
+                Inpatient by Specialty
+                <popover-info popover="Displays current admitted patients by specialty."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(1)" (click)="onExpand(1)">
+                <div class="dropdown pull-right" dropdown>
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    <i class="fa fa-bar-chart"></i>&nbsp;
+                    <span class="caret"></span>
+                  </button>
+
+                  <ul class="dropdown-menu" id="ulIPBySpecialty" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onChartType1('2D Pie')">2D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType1('3D Pie')">3D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType1('')">Default&nbsp;</a></li>
+                  </ul>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+              <div class="panel-body" #ip_by_specialty_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerIPBYSPECIALTY">
+                <div #container_ip_by_specialty></div>
+              </div>
+            </div>
+          </div>
+
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 2, 'col-lg-4': expand === false}" [hidden]="expand === true && exi !== 2">
+            <div class="panel panel-primary" #average_los_panel>
+              <div class="panel-heading clearfix">
+                Inpatient Average Length of Stay (LOS)
+                <popover-info popover="Displays past 2 years average Length-of-Stay (LOS) of discharged cases by specialty. LOS is computed by the difference in these two dates: Admission and Final Discharge."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(2)" (click)="onExpand(2)">
+                <div class="dropdown pull-right" dropdown>
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    <i class="fa fa-bar-chart"></i>&nbsp;
+                    <span class="caret"></span>
+                  </button>
+
+                  <ul class="dropdown-menu" id="ulAveLOS" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onChartType2('2D Pie')">2D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType2('3D Pie')">3D&nbsp;</a></li>
+									  <li><a href="#" (click)="onChartType2('')">Default&nbsp;</a></li>
+                  </ul>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+              <div class="panel-body" #average_los_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerAVERAGELOS">
+                <div #container_average_los></div>						
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" [hidden]="expand === true && exi !== 3 && exi !== 4">
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 3, 'col-lg-8': expand === false}" [hidden]="expand === true && exi !== 3">
+            <div class="panel panel-primary" #ip_demographics_panel>
+              <div class="panel-heading clearfix">
+                <div class="form-group">
+                  Inpatient Statistics by&nbsp;&nbsp;
+                  <label class="radio-inline">
+                    <input type="radio" name="optionsRadiosInline" value="PatientDemographics" [(ngModel)]="demoType" (click)="setPatientDemo('PatientDemographics')">
+                    Patient Demographics
+                  </label>
+                  <label class="radio-inline">
+                    <input type="radio" name="optionsRadiosInline" value="WardCensus" [(ngModel)]="demoType" (click)="setPatientDemo('WardCensus')">
+                    Ward Census
+                  </label>&nbsp;&nbsp;
+                  <popover-info popover="For Patient Demographics - displays current admitted patients’ demographics with options to filter by Gender, Race, Age, Payment Class or Nationality. For Ward Census – display current ward census with options to filter by Ward, Age or Payment Class."></popover-info>
+              
+                  <div class="dropdown pull-right ip-demo" dropdown *ngIf="demoType === 'PatientDemographics'">
+                    <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                      {{ demoText }}&nbsp;
+                      <span class="caret"></span>
+                    </button>
+                    
+                    <ul class="dropdown-menu" id="ulIPDemo" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                      <li><a href="#" (click)="onDemographics('Gender', 'Gender')">Gender&nbsp;</a></li>
+                      <li><a href="#" (click)="onDemographics('Race', 'Race')">Race&nbsp;</a></li>
+                      <li><a href="#" (click)="onDemographics('Age', 'Age')">Age&nbsp;</a></li>
+                      <li><a href="#" (click)="onDemographics('PaymentClass', 'Payment Class')">Payment Class&nbsp;</a></li>
+                      <li><a href="#" (click)="onDemographics('Nationality', 'Nationality')">Nationality&nbsp;</a></li>
+                    </ul>
+                  </div>
+  
+                  <div class="dropdown pull-right ward-census" dropdown *ngIf="demoType === 'WardCensus'">
+                    <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                      {{ wardCensusText }}&nbsp;
+                      <span class="caret"></span>
+                    </button>
+                    
+                    <ul class="dropdown-menu" id="ulIPWardCensus" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                      <li><a href="#" (click)="onWardCensus('WardCensusWard', 'Ward')">Ward&nbsp;</a></li>
+                      <li><a href="#" (click)="onWardCensus('WardCensusAge', 'Age')">Age&nbsp;</a></li>
+                      <li><a href="#" (click)="onWardCensus('WardCensusPaymentClass', 'Payment Class')">Payment Class&nbsp;</a></li>
+                    </ul>
+                  </div>
+                  <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(3)" (click)="onExpand(3)">
+                </div>
+              </div>
+              <div class="panel-body" #ip_demographics_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerIPDEMOGRAPHICS">
+                <div #container_ip_demographics></div>
+              </div>
+            </div>
+          </div>
+
+          <div [ngClass]="{'col-lg-12': expand === true && exi === 4, 'col-lg-4': expand === false}" [hidden]="expand === true && exi !== 4">
+            <div class="panel panel-primary" #registration_admission_panel>
+              <div class="panel-heading clearfix">
+                Inpatient Registrations & Admissions
+                <popover-info popover="Displays today’s registrations and admissions statistics by specialty."></popover-info>
+                <img alt="Expand" title="Expand" class="panel-title im-btn" [src]="getImgExpand(4)" (click)="onExpand(4)">
+                <div class="dropdown pull-right" dropdown>
+                  <button class="btn btn-info btn-dropdown" type="button" dropdownToggle aria-controls="dropdown-basic">
+                    <i class="fa fa-bar-chart"></i>&nbsp;
+                    <span class="caret"></span>
+                  </button>
+
+                  <ul class="dropdown-menu" id="ulRegAdm" *dropdownMenu role="menu" aria-labelledby="button-basic">
+                    <li><a href="#" (click)="onChartType3('2D Pie')">2D&nbsp;</a></li>
+                    <li><a href="#" (click)="onChartType3('3D Pie')">3D&nbsp;</a></li>
+                    <li><a href="#" (click)="onChartType3('')">Default&nbsp;</a></li>
+                  </ul>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+              <div class="panel-body" #registration_admission_panelbody>
+                <img src="assets/img/loading.gif" *ngIf="spinnerREGISTRATIONADMISSION">
+                <div #container_registration_admission></div>						
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div bsModal #modal0="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" style="width: 85%">
+          <div class="modal-content">
+            <div class="modal-body">
+              <div class="panel panel-default">
+                <div class="panel-body">
+                  <div #container_popup></div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default" (click)="modal0.hide()">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
